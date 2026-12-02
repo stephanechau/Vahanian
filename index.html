@@ -76,7 +76,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;text-al
   <p class="lead" data-t="h_l"></p>
   <div class="cta"><a class="btn" href="#devis" data-t="h_c1"></a><a class="btn ghost" href="#equip" data-t="h_c2"></a></div>
  </div>
- <div class="hwrap"><canvas id="hero" aria-hidden="true"></canvas><div class="rmode"><button data-m="photo" class="on" data-t="rm1"></button><button data-m="tech" data-t="rm2"></button></div></div>
+ <div class="hwrap"><canvas id="hero" aria-hidden="true"></canvas><div class="rmode"><button data-m="studio" class="on" data-t="rm0"></button><button data-m="photo" data-t="rm1"></button><button data-m="tech" data-t="rm2"></button></div></div>
 </section>
 
 <section style="padding-top:0">
@@ -128,7 +128,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;text-al
 <script>
 const I={
 fr:{demo:'Maquette de démonstration — site non officiel, réalisé à titre de proposition de refonte',n1:'Équipements',n2:'Secteurs',n3:'Devis',n4:'Contact',
-rm1:'Photo',rm2:'Schéma',h_eye:'Importateur · Cannes-la-Bocca',h_t:'Des équipements <span>marine & industrie</span> qui font la différence',h_l:'Sélection de technologies récentes pour la plaisance, l’industrie, l’automobile, les groupes électrogènes, les centrales et les data centers.',h_c1:'Demander un devis',h_c2:'Voir les équipements',
+rm0:'Studio',rm1:'3D',rm2:'Schéma',h_eye:'Importateur · Cannes-la-Bocca',h_t:'Des équipements <span>marine & industrie</span> qui font la différence',h_l:'Sélection de technologies récentes pour la plaisance, l’industrie, l’automobile, les groupes électrogènes, les centrales et les data centers.',h_c1:'Demander un devis',h_c2:'Voir les équipements',
 k1v:'8',k1:'familles d’équipements',k2v:'7',k2:'secteurs servis',k3v:'Sur mesure',k3:'réalisations adaptées',k4v:'Gratuit',k4:'devis et rappel',
 e_eye:'Nos équipements',e_t:'Un catalogue <span>en mouvement</span>',e_l:'Chaque famille de produits, illustrée en animation. Survolez une carte pour l’explorer.',
 s_eye:'Nos références',s_t:'De la plaisance <span>aux data centers</span>',s_l:'Des solutions éprouvées dans des environnements exigeants.',
@@ -138,7 +138,7 @@ P:[['Séparateurs eau-carburant','Protègent l’injection en éliminant l’eau
 S:[['Plaisance','Voiliers et yachts, du moteur au confort à bord.'],['Industrie','Filtration et énergie pour les sites de production.'],['Poids lourds & engins','Chantier, agricole, aéroportuaire, militaire.'],['Data centers','Groupes électrogènes de secours.'],['Centrales','Production d’énergie et alimentation continue.'],['Défense','Solutions de nettoyage de carburant.'],['Mines','Équipements pour machines minières.']],
 D:[['Choisissez','Parcourez les familles et sélectionnez vos équipements.'],['Demandez','Envoyez votre demande en ligne, par téléphone ou en boutique.'],['Recevez','Nous vous rappelons gratuitement avec une offre adaptée.']]},
 en:{demo:'Demo mockup — unofficial site, created as a redesign proposal',n1:'Equipment',n2:'Sectors',n3:'Quote',n4:'Contact',
-rm1:'Photo',rm2:'Diagram',h_eye:'Importer · Cannes-la-Bocca',h_t:'<span>Marine & industrial</span> equipment that makes a difference',h_l:'A selection of the latest technologies for yachting, industry, automotive, generator sets, power plants and data centers.',h_c1:'Request a quote',h_c2:'Browse equipment',
+rm0:'Studio',rm1:'3D',rm2:'Diagram',h_eye:'Importer · Cannes-la-Bocca',h_t:'<span>Marine & industrial</span> equipment that makes a difference',h_l:'A selection of the latest technologies for yachting, industry, automotive, generator sets, power plants and data centers.',h_c1:'Request a quote',h_c2:'Browse equipment',
 k1v:'8',k1:'equipment families',k2v:'7',k2:'sectors served',k3v:'Custom',k3:'tailored projects',k4v:'Free',k4:'quote & call-back',
 e_eye:'Our equipment',e_t:'A catalogue <span>in motion</span>',e_l:'Each product family, brought to life. Hover a card to explore it.',
 s_eye:'Our references',s_t:'From yachting <span>to data centers</span>',s_l:'Proven solutions in demanding environments.',
@@ -148,7 +148,7 @@ P:[['Water-fuel separators','Protect injection by removing water from diesel.','
 S:[['Yachting','Sailboats and yachts, from engine to on-board comfort.'],['Industry','Filtration and power for production sites.'],['Trucks & machinery','Construction, agricultural, airport, military.'],['Data centers','Backup generator sets.'],['Power plants','Power generation and continuous supply.'],['Defence','Fuel cleaning solutions.'],['Mining','Equipment for mining machines.']],
 D:[['Choose','Browse the families and select your equipment.'],['Ask','Send your request online, by phone or in store.'],['Receive','We call you back free of charge with a tailored offer.']]},
 it:{demo:'Prototipo dimostrativo — sito non ufficiale, realizzato come proposta di restyling',n1:'Attrezzature',n2:'Settori',n3:'Preventivo',n4:'Contatti',
-rm1:'Foto',rm2:'Schema',h_eye:'Importatore · Cannes-la-Bocca',h_t:'Attrezzature <span>marine e industriali</span> che fanno la differenza',h_l:'Una selezione di tecnologie recenti per la nautica, l’industria, l’automotive, i gruppi elettrogeni, le centrali e i data center.',h_c1:'Richiedi un preventivo',h_c2:'Scopri le attrezzature',
+rm0:'Studio',rm1:'3D',rm2:'Schema',h_eye:'Importatore · Cannes-la-Bocca',h_t:'Attrezzature <span>marine e industriali</span> che fanno la differenza',h_l:'Una selezione di tecnologie recenti per la nautica, l’industria, l’automotive, i gruppi elettrogeni, le centrali e i data center.',h_c1:'Richiedi un preventivo',h_c2:'Scopri le attrezzature',
 k1v:'8',k1:'famiglie di attrezzature',k2v:'7',k2:'settori serviti',k3v:'Su misura',k3:'realizzazioni dedicate',k4v:'Gratuito',k4:'preventivo e richiamata',
 e_eye:'Le nostre attrezzature',e_t:'Un catalogo <span>in movimento</span>',e_l:'Ogni famiglia di prodotti, animata. Passa il mouse su una scheda per esplorarla.',
 s_eye:'Le nostre referenze',s_t:'Dalla nautica <span>ai data center</span>',s_l:'Soluzioni collaudate in ambienti esigenti.',
@@ -295,7 +295,7 @@ function heroTech(w,h){const G=yachtGeo(),N=YN,S=Math.min(w,h*1.55)*0.235,cx=w*0
  [[tank,'#f59e0b'],[sepr,'#22d3ee'],[eng,'#3b82f6']].forEach(([p,c])=>dot(p[0],p[1],4.2,c,0.9,14));
  [[tank,sepr],[sepr,eng]].forEach(([a,b],n)=>{for(let k=0;k<4;k++){const f=(T*0.6+k/4)%1;dot(a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,1.7,n?'#a5f3fc':'#fcd34d',0.95,8)}})}
 // ===== Rendu photo : surface paramétrique de la coque, éclairage physique, réflexions d'environnement =====
-let RMODE='photo';
+let RMODE='studio';
 const HFa=a=>1-1.3*a;
 function Ssurf(a,t){const hf=HFa(a),h2=Math.max(hf,0),neg=Math.max(0,-hf)/0.3;
  const wf=1+0.055*Math.exp(-Math.pow((a-0.1)/0.028,2))-0.33*Math.pow(Math.max(0,a),1.6);
@@ -307,7 +307,7 @@ function Snorm(a,t,sg){const e=0.006,p=(aa,tt)=>{const q=Ssurf(Math.max(0,Math.m
  let n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];const m=Math.hypot(n[0],n[1],n[2])||1;n=[n[0]/m,n[1]/m,n[2]/m];
  const ref=[0,A[1]+YS(t)*0.35,A[2]];if(n[0]*ref[0]+n[1]*ref[1]+n[2]*ref[2]<0)n=[-n[0],-n[1],-n[2]];return n}
 const MT=(al,g,sh)=>({a:[al[0]*al[0]/65025,al[1]*al[1]/65025,al[2]*al[2]/65025],g,sh});
-const HM=[MT([246,248,252],0.5,70),MT([22,32,58],0.55,60),MT([8,14,32],0.95,170),MT([16,32,78],0.45,55),MT([124,26,34],0.3,26)];
+const HM=[MT([244,245,247],0.55,80),MT([46,49,54],0.55,60),MT([10,14,20],0.95,170),MT([98,102,110],0.45,55),MT([30,32,36],0.3,26)];
 let HS=null;
 function hullStrips(){if(HS)return HS;const N=32,REG=[[0,0.075,0],[0.075,0.12,1],[0.12,0.145,0],[0.145,0.35,2],[0.35,0.69,0],[0.69,0.77,3],[0.77,1,4]],out=[];
  for(let k=0;k<N;k++){const t0=k/N,t1=(k+1)/N,tm=(t0+t1)/2;
@@ -448,7 +448,27 @@ function heroPhoto(w,h){const S=Math.min(w,h*1.55)*0.235,cx=w*0.56,cy=h*0.56,ay=
  ctx.globalCompositeOperation='overlay';ctx.globalAlpha=0.055;const pt=ctx.createPattern(grain(),'repeat');ctx.fillStyle=pt;ctx.fillRect(0,0,cv.width,cv.height);ctx.restore();
  {const g=ctx.createRadialGradient(cx,cy*0.9,S*0.6,cx,cy*0.9,Math.max(w,h)*0.85);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(2,6,16,.55)');ctx.fillStyle=g;ctx.fillRect(0,0,w,h)}}
 
-function hero(w,h){return RMODE==='photo'?heroPhoto(w,h):heroTech(w,h)}
+// ===== Rendu studio (image de référence) =====
+const STU=new Image();let STUok=false;STU.decoding='async';
+STU.onload=()=>{STUok=true};STU.onerror=()=>{if(!STU.src.endsWith('.jpg'))STU.src='assets/vahanian-studio.jpg'};
+STU.src=(document.createElement('canvas').toDataURL('image/webp').startsWith('data:image/webp'))?'assets/vahanian-studio.webp':'assets/vahanian-studio.jpg';
+const PAR={x:0,y:0,tx:0,ty:0};
+(()=>{const c=document.getElementById('hero');c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();PAR.tx=(e.clientX-r.left)/r.width-0.5;PAR.ty=(e.clientY-r.top)/r.height-0.5});c.addEventListener('pointerleave',()=>{PAR.tx=PAR.ty=0})})();
+function heroStudio(w,h){if(!STUok)return heroPhoto(w,h);
+ PAR.x+=(PAR.tx-PAR.x)*0.06;PAR.y+=(PAR.ty-PAR.y)*0.06;
+ const iw=STU.naturalWidth,ih=STU.naturalHeight,z=1.015+0.015*Math.sin(T*0.11),s=Math.max(w/iw,h/ih)*z,dw=iw*s,dh=ih*s;
+ const fx=0.56,fy=0.42,mx=dw-w,my=dh-h;
+ const x=-Math.min(mx,Math.max(0,fx*dw-w/2))-PAR.x*mx*0.35,y=-Math.min(my,Math.max(0,fy*dh-h/2))-PAR.y*my*0.35;
+ ctx.drawImage(STU,Math.min(0,Math.max(w-dw,x)),Math.min(0,Math.max(h-dh,y)),dw,dh);
+ // reflet lumineux qui balaie la coque et l’inox
+ const ph=((T*0.11)%1)*1.8-0.4,gx=w*ph,g=ctx.createLinearGradient(gx-w*0.18,0,gx+w*0.18,h*0.6);
+ g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(0.5,'rgba(255,255,255,0.16)');g.addColorStop(1,'rgba(255,255,255,0)');
+ ctx.save();ctx.globalCompositeOperation='soft-light';ctx.fillStyle=g;ctx.fillRect(0,0,w,h);ctx.restore();
+ // vignettage et grain, comme les autres rendus
+ const v=ctx.createRadialGradient(w*0.5,h*0.5,Math.min(w,h)*0.35,w*0.5,h*0.5,Math.hypot(w,h)*0.62);
+ v.addColorStop(0,'rgba(5,11,26,0)');v.addColorStop(1,'rgba(5,11,26,0.38)');ctx.fillStyle=v;ctx.fillRect(0,0,w,h);
+ ctx.save();ctx.globalAlpha=0.05;ctx.globalCompositeOperation='overlay';ctx.fillStyle=ctx.createPattern(grain(),'repeat');ctx.fillRect(0,0,w,h);ctx.restore()}
+function hero(w,h){return RMODE==='studio'?heroStudio(w,h):RMODE==='photo'?heroPhoto(w,h):heroTech(w,h)}
 // ===== Pictos produits =====
 function vSep(w,h,k){const cx=w/2,top=h*0.16,bot=h*0.86,R=w*0.13;ctx.strokeStyle='rgba(224,242,254,.8)';ctx.lineWidth=1.4;
  ctx.beginPath();ctx.ellipse(cx,top,R,R*0.3,0,0,7);ctx.stroke();ctx.beginPath();ctx.moveTo(cx-R,top);ctx.lineTo(cx-R,bot-R*0.5);ctx.quadraticCurveTo(cx,bot+R*0.3,cx+R,bot-R*0.5);ctx.lineTo(cx+R,top);ctx.stroke();
