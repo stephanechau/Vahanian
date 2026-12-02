@@ -454,14 +454,41 @@ STU.onload=()=>{STUok=true};STU.onerror=()=>{if(!STU.src.endsWith('.jpg'))STU.sr
 STU.src=(document.createElement('canvas').toDataURL('image/webp').startsWith('data:image/webp'))?'assets/vahanian-studio.webp':'assets/vahanian-studio.jpg';
 const PAR={x:0,y:0,tx:0,ty:0};
 (()=>{const c=document.getElementById('hero');c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();PAR.tx=(e.clientX-r.left)/r.width-0.5;PAR.ty=(e.clientY-r.top)/r.height-0.5});c.addEventListener('pointerleave',()=>{PAR.tx=PAR.ty=0})})();
+// ===== Profondeur 2,5D : la caméra semble tourner autour du bateau =====
+const DEP=new Image();let DEPok=false;DEP.onload=()=>{DEPok=true};DEP.src='assets/vahanian-studio-depth.png';
+let GLS=null;
+function glStudio(){if(GLS!==null)return GLS;GLS=false;try{
+ const c=document.createElement('canvas'),g=c.getContext('webgl',{premultipliedAlpha:false,preserveDrawingBuffer:true});if(!g)return GLS;
+ const sh=(t,src)=>{const o=g.createShader(t);g.shaderSource(o,src);g.compileShader(o);return o};
+ const pr=g.createProgram();
+ g.attachShader(pr,sh(g.VERTEX_SHADER,'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;v.y=1.-v.y;gl_Position=vec4(p,0,1);}'));
+ g.attachShader(pr,sh(g.FRAGMENT_SHADER,`precision highp float;varying vec2 v;uniform sampler2D im,dp;uniform vec2 o,cs,cam;uniform float f;
+  void main(){vec2 uv=o+v*cs;vec2 q=uv;
+   for(int i=0;i<4;i++){float d=texture2D(dp,q).r;q=uv-cam*(d-f);}
+   gl_FragColor=texture2D(im,clamp(q,vec2(.001),vec2(.999)));}`));
+ g.linkProgram(pr);if(!g.getProgramParameter(pr,g.LINK_STATUS))return GLS;g.useProgram(pr);
+ const b=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,b);g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),g.STATIC_DRAW);
+ const l=g.getAttribLocation(pr,'p');g.enableVertexAttribArray(l);g.vertexAttribPointer(l,2,g.FLOAT,false,0,0);
+ const tex=(u,img)=>{const t=g.createTexture();g.activeTexture(g.TEXTURE0+u);g.bindTexture(g.TEXTURE_2D,t);
+  g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MAG_FILTER,g.LINEAR);
+  g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);
+  g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,img)};
+ tex(0,STU);tex(1,DEP);g.uniform1i(g.getUniformLocation(pr,'im'),0);g.uniform1i(g.getUniformLocation(pr,'dp'),1);
+ GLS={c,g,U:n=>g.getUniformLocation(pr,n)}}catch(e){GLS=false}return GLS}
 function heroStudio(w,h){if(!STUok)return heroPhoto(w,h);
  PAR.x+=(PAR.tx-PAR.x)*0.06;PAR.y+=(PAR.ty-PAR.y)*0.06;
- const iw=STU.naturalWidth,ih=STU.naturalHeight,z=1.015+0.015*Math.sin(T*0.11),s=Math.max(w/iw,h/ih)*z,dw=iw*s,dh=ih*s;
- const fx=0.56,fy=0.42,mx=dw-w,my=dh-h;
- const x=-Math.min(mx,Math.max(0,fx*dw-w/2))-PAR.x*mx*0.35,y=-Math.min(my,Math.max(0,fy*dh-h/2))-PAR.y*my*0.35;
- ctx.drawImage(STU,Math.min(0,Math.max(w-dw,x)),Math.min(0,Math.max(h-dh,y)),dw,dh);
+ const iw=STU.naturalWidth,ih=STU.naturalHeight,z=1.06,s=Math.max(w/iw,h/ih)*z,dw=iw*s,dh=ih*s;
+ const fx=0.56,fy=0.42,x0=Math.min(Math.max(0,fx*dw-w/2),dw-w),y0=Math.min(Math.max(0,fy*dh-h/2),dh-h);
+ // orbite lente automatique + influence de la souris
+ const yaw=Math.sin(T*0.32)*0.75+PAR.x*1.1,pit=Math.sin(T*0.21+1)*0.35+PAR.y*0.8;
+ const G=DEPok&&glStudio();
+ if(G){const dpr=Math.min(2,devicePixelRatio||1),W=Math.round(w*dpr),H=Math.round(h*dpr);if(G.c.width!==W||G.c.height!==H){G.c.width=W;G.c.height=H}
+  const g=G.g;g.viewport(0,0,W,H);
+  g.uniform2f(G.U('o'),x0/dw,y0/dh);g.uniform2f(G.U('cs'),w/dw,h/dh);g.uniform2f(G.U('cam'),yaw*0.017,pit*0.009);g.uniform1f(G.U('f'),0.42);
+  g.drawArrays(g.TRIANGLE_STRIP,0,4);ctx.drawImage(G.c,0,0,w,h)}
+ else{ctx.drawImage(STU,-x0-PAR.x*20,-y0-PAR.y*12,dw,dh)}
  // reflet lumineux qui balaie la coque et l’inox
- const ph=((T*0.11)%1)*1.8-0.4,gx=w*ph,g=ctx.createLinearGradient(gx-w*0.18,0,gx+w*0.18,h*0.6);
+ const ph=((T*0.11)%1)*1.8-0.4,gx=w*ph-yaw*w*0.05,g=ctx.createLinearGradient(gx-w*0.18,0,gx+w*0.18,h*0.6);
  g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(0.5,'rgba(255,255,255,0.16)');g.addColorStop(1,'rgba(255,255,255,0)');
  ctx.save();ctx.globalCompositeOperation='soft-light';ctx.fillStyle=g;ctx.fillRect(0,0,w,h);ctx.restore();
  // vignettage et grain, comme les autres rendus
